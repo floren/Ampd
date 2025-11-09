@@ -39,7 +39,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	w.Fprintf("tag", "Prev Pause UnPause Play Next")
+	w.Fprintf("tag", "Prev Pause UnPause Play Next Url")
 	w.Name("/mpd/")
 
 	w.Ctl("clean")
@@ -95,6 +95,8 @@ func main() {
 				client.Repeat(!getStatusAttrBool("repeat"))
 			case "Playlist":
 				go playlistWindow()
+			case "Url":
+				client.Add(string(e.Arg))
 			default:
 				// just run the command
 				w.WriteEvent(e)
